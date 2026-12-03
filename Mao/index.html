@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>毛概刷题练习</title>
+<style>
+:root {
+    --primary: #2563eb;
+    --primary-2: #1d4ed8;
+    --primary-soft: #eef2ff;
+    --bg: #f7f8fb;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --success: #16a34a;
+    --success-soft: #ecfdf3;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    padding: 12px;
+}
+.wrapper {
+    max-width: 960px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+}
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.title {
+    font-size: 22px;
+    font-weight: 700;
+}
+.page-tabs {
+    display: flex;
+    gap: 8px;
+}
+.tab-btn {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+}
+.tab-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.tab-btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--danger);
+    color: #fff;
+}
+.tab-btn.active .badge {
+    background: #fff;
+    color: var(--primary);
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.chapter-wrap {
+    flex: 1 1 280px;
+}
+.select, .btn, input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+}
+.select {
+    appearance: none;
+    padding-right: 36px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) calc(50% - 2px), calc(100% - 14px) calc(50% - 2px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+.mode-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.chip {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: var(--muted);
+    transition: all 0.15s ease;
+}
+.chip:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.chip.active {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+.stat {
+    background: #f3f4f6;
+    border-radius: 10px;
+    padding: 12px;
+}
+.stat strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+.progress {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    width: 0%;
+    transition: width 0.2s ease;
+}
+.q-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.q-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.q-meta-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.q-num {
+    font-size: 13px;
+    color: var(--muted);
+}
+.q-type {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.q-type.single { background: #e0f2fe; color: #0369a1; }
+.q-type.multi { background: #fef3c7; color: #92400e; }
+.q-type.judge { background: #dcfce7; color: #166534; }
+.q-type.fill { background: #ede9fe; color: #5b21b6; }
+.mini-btn {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: var(--muted);
+    transition: all 0.15s ease;
+}
+.mini-btn:hover {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+.mini-btn.in-wrong {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.mini-btn.primary {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+.q-text {
+    margin: 14px 0;
+    line-height: 1.7;
+    font-size: 16px;
+}
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.option {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    align-items: flex-start;
+    transition: all 0.15s ease;
+    line-height: 1.5;
+}
+.option:hover { border-color: var(--primary); }
+.option.selected { border-color: var(--primary); background: var(--primary-soft); }
+.option.correct { border-color: var(--success); background: var(--success-soft); }
+.option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.opt-label { min-width: 22px; font-weight: 700; }
+.fill-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+}
+.answer-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    line-height: 1.6;
+}
+.answer-box.correct { border-color: var(--success); background: var(--success-soft); }
+.answer-box.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.nav .btn {
+    flex: 1 1 110px;
+}
+.btn {
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { opacity: 0.94; }
+.btn.secondary { background: #e5e7eb; color: #111827; }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.success { background: var(--success); color: #fff; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* 错题本样式 */
+.wb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+.wb-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    flex: 1 1 260px;
+}
+.wb-toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.wb-toolbar-right .btn {
+    width: auto;
+    padding: 10px 16px;
+}
+.wb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.wb-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+}
+.wb-opt {
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    background: #f9fafb;
+    border: 1px solid transparent;
+}
+.wb-opt.correct {
+    background: var(--success-soft);
+    border-color: #bbf7d0;
+    color: #14532d;
+    font-weight: 600;
+}
+.wb-opt.last-wrong {
+    background: var(--danger-soft);
+    border-color: #fecaca;
+    color: #991b1b;
+}
+.wb-meta-ans {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+.wb-meta-ans .ans-ok { color: var(--success); font-weight: 700; }
+.wb-meta-ans .ans-err { color: var(--danger); font-weight: 600; }
+.wrong-count-tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+.empty-box {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+}
+.empty-box h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+@media (max-width: 640px) {
+    .title { font-size: 19px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .option { padding: 10px 12px; }
+    .q-text { font-size: 15px; }
+    .wb-toolbar-right { width: 100%; }
+    .wb-toolbar-right .btn { flex: 1; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <!-- 顶部栏 -->
+    <div class="card header">
+        <div class="top-bar">
+            <div class="title">毛概刷题练习</div>
+            <div class="page-tabs">
+                <button class="tab-btn active" id="tabQuiz" onclick="switchPage('quiz')">刷题练习</button>
+                <button class="tab-btn" id="tabWrongBook" onclick="switchPage('wrongbook')">
+                    错题本 <span class="badge" id="wrongBookBadge" style="display:none;">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 刷题页控制栏 -->
+        <div id="quizHeaderExtras" style="display:flex; flex-direction:column; gap:12px;">
+            <div class="controls">
+                <div class="chapter-wrap">
+                    <select id="chapterSelect" class="select"></select>
+                </div>
+                <div class="mode-group" id="modeFilters"></div>
+            </div>
+            <div class="stats">
+                <div class="stat"><strong id="statTotal">0</strong><span>总题数</span></div>
+                <div class="stat"><strong id="statDone">0</strong><span>已作答</span></div>
+                <div class="stat"><strong id="statCorrect">0</strong><span>答对</span></div>
+                <div class="stat"><strong id="statAcc">0%</strong><span>正确率</span></div>
+            </div>
+            <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- 本地读取回退卡片（仅在 file:// 无法 fetch 时显示） -->
+    <div class="card" id="localLoadCard" style="display:none;">
+        <div style="margin-bottom:10px; color:#b91c1c; font-weight:600;">题库自动加载失败，请手动选择题库文件（questions.json）：</div>
+        <div class="nav">
+            <input id="filePicker" type="file" accept=".json" style="display:none" />
+            <button class="btn" onclick="document.getElementById('filePicker').click();">选择 questions.json</button>
+        </div>
+    </div>
+
+    <!-- 刷题页面 -->
+    <div id="quizPage" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card" id="questionCard">
+            <div>加载题库中...</div>
+        </div>
+        <div class="card nav">
+            <button class="btn secondary" id="prevBtn">上一题</button>
+            <button class="btn secondary" id="nextBtn">下一题</button>
+            <button class="btn" id="randomBtn">随机一题</button>
+            <button class="btn secondary" id="clearBtn">清除作答</button>
+        </div>
+    </div>
+
+    <!-- 错题本页面 -->
+    <div id="wrongBookPage" style="display:none; flex-direction:column; gap:14px;">
+        <div class="card wb-toolbar">
+            <div class="wb-toolbar-left">
+                <div style="flex:1 1 220px; max-width:340px;">
+                    <select id="wbChapterSelect" class="select"></select>
+                </div>
+                <label class="checkbox-label" id="wbAutoRemoveWrap" style="display:none;">
+                    <input type="checkbox" id="wbAutoRemoveCheck" checked />
+                    答对自动移出错题本
+                </label>
+            </div>
+            <div class="wb-toolbar-right">
+                <button class="btn" id="wbPracticeToggleBtn" onclick="toggleWrongBookPractice()">开始重刷错题</button>
+                <button class="btn danger" id="wbClearAllBtn" onclick="clearAllWrongBook()">清空错题本</button>
+            </div>
+        </div>
+
+        <!-- 错题重刷视图 -->
+        <div id="wbPracticeArea" style="display:none; flex-direction:column; gap:14px;">
+            <div class="card" id="wbQuestionCard"></div>
+            <div class="card nav">
+                <button class="btn secondary" onclick="wbPrev()">上一题</button>
+                <button class="btn secondary" onclick="wbNext()">下一题</button>
+                <button class="btn" onclick="wbRandom()">随机一题</button>
+                <button class="btn secondary" onclick="toggleWrongBookPractice()">返回错题列表</button>
+            </div>
+        </div>
+
+        <!-- 错题列表视图 -->
+        <div id="wbListArea" class="wb-list"></div>
+    </div>
+</div>
+
+<script>
+const STORAGE_WRONG_KEY = 'mao_quiz_wrong_book_v1';
+
+const state = {
+    page: 'quiz', // 'quiz' | 'wrongbook'
+    chapters: [],
+    allQuestions: [],
+    questionMap: {}, // id -> question
+    viewQuestions: [],
+    index: 0,
+    answers: {}, // id -> { userAns, correct }
+    mode: 'practice', // 'practice' | 'study'
+    chapter: 'all',
+
+    // 错题本状态
+    wrongBook: {}, // id -> { count, lastWrongAns, updatedAt }
+    wbChapter: 'all',
+    wbPracticing: false,
+    wbViewQuestions: [],
+    wbIndex: 0,
+    wbAnswers: {} // id -> { userAns, correct }
+};
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function normalize(str) {
+    return (str || '').replace(/\s+/g, '').trim();
+}
+
+function loadWrongBookFromStorage() {
+    try {
+        const raw = localStorage.getItem(STORAGE_WRONG_KEY);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+                state.wrongBook = parsed;
+            }
+        }
+    } catch (e) {
+        console.warn('读取错题本失败', e);
+    }
+}
+
+function saveWrongBookToStorage() {
+    try {
+        localStorage.setItem(STORAGE_WRONG_KEY, JSON.stringify(state.wrongBook));
+    } catch (e) {
+        console.warn('保存错题本失败', e);
+    }
+    updateWrongBookBadge();
+}
+
+function updateWrongBookBadge() {
+    const validIds = Object.keys(state.wrongBook).filter(id => state.questionMap[id]);
+    const count = validIds.length;
+    const badge = document.getElementById('wrongBookBadge');
+    if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    }
+}
+
+function addWrongQuestion(qId, userAns) {
+    const prev = state.wrongBook[qId];
+    state.wrongBook[qId] = {
+        count: prev ? prev.count + 1 : 1,
+        lastWrongAns: userAns || (prev ? prev.lastWrongAns : null),
+        updatedAt: Date.now()
+    };
+    saveWrongBookToStorage();
+}
+
+function removeWrongQuestion(qId) {
+    if (state.wrongBook[qId]) {
+        delete state.wrongBook[qId];
+        saveWrongBookToStorage();
+    }
+}
+
+function toggleManualWrong(qId) {
+    if (state.wrongBook[qId]) {
+        removeWrongQuestion(qId);
+    } else {
+        addWrongQuestion(qId, null);
+    }
+    if (state.page === 'quiz') {
+        renderQuestion();
+    } else {
+        renderWrongBook();
+    }
+}
+
+function formatUserAnswer(q, userAns) {
+    if (userAns === null || userAns === undefined) return '';
+    if (Array.isArray(userAns)) return userAns.join('');
+    return String(userAns);
+}
+
+function formatCorrectAnswer(q) {
+    return Array.isArray(q.answers)
+        ? q.answers.join(q.type === 'fill' ? ' / ' : '')
+        : String(q.answers || '');
+}
+
+async function loadQuestions() {
+    document.getElementById('questionCard').innerHTML = '<div>加载题库中...</div>';
+    try {
+        const res = await fetch('questions.json');
+        if (!res.ok) throw new Error(res.statusText);
+        const data = await res.json();
+        finishLoad(data);
+    } catch (err) {
+        console.warn('加载 questions.json 失败', err);
+        document.getElementById('questionCard').innerHTML = '<div>题库加载失败，请使用下方按钮手动加载 questions.json。</div>';
+        document.getElementById('localLoadCard').style.display = 'block';
+    }
+}
+
+function finishLoad(data) {
+    const questions = Array.isArray(data) ? data : (data.questions || []);
+    const chapters = Array.isArray(data.chapters) && data.chapters.length
+        ? data.chapters
+        : Array.from(new Set(questions.map(q => q.chapter)));
+
+    state.allQuestions = questions;
+    state.chapters = chapters;
+    state.questionMap = {};
+    questions.forEach(q => { state.questionMap[q.id] = q; });
+    state.answers = {};
+    state.chapter = 'all';
+
+    // 清理已不存在的旧错题 ID
+    let changed = false;
+    Object.keys(state.wrongBook).forEach(id => {
+        if (!state.questionMap[id]) {
+            delete state.wrongBook[id];
+            changed = true;
+        }
+    });
+    if (changed) saveWrongBookToStorage();
+    else updateWrongBookBadge();
+
+    buildChapterSelect();
+    buildModeChips();
+    applyFilter();
+    document.getElementById('localLoadCard').style.display = 'none';
+}
+
+document.getElementById('filePicker').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const data = JSON.parse(reader.result);
+            finishLoad(data);
+        } catch (err) {
+            alert('文件格式不正确，请选择有效的 questions.json');
+        }
+    };
+    reader.readAsText(file, 'utf-8');
+});
+
+function buildChapterSelect() {
+    const sel = document.getElementById('chapterSelect');
+    const counts = {};
+    state.allQuestions.forEach(q => {
+        counts[q.chapter] = (counts[q.chapter] || 0) + 1;
+    });
+    const opts = [`<option value="all">全部章节（${state.allQuestions.length} 题）</option>`];
+    state.chapters.forEach(ch => {
+        if (counts[ch]) {
+            opts.push(`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}（${counts[ch]} 题）</option>`);
+        }
+    });
+    sel.innerHTML = opts.join('');
+    sel.value = state.chapter;
+    sel.onchange = () => {
+        state.chapter = sel.value;
+        applyFilter();
+    };
+}
+
+function buildModeChips() {
+    const container = document.getElementById('modeFilters');
+    const items = [
+        { key: 'practice', label: '练习模式' },
+        { key: 'study', label: '学习模式' }
+    ];
+    container.innerHTML = '';
+    items.forEach(item => {
+        const chip = document.createElement('button');
+        chip.className = 'chip' + (item.key === state.mode ? ' active' : '');
+        chip.textContent = item.label;
+        chip.onclick = () => {
+            state.mode = item.key;
+            container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            renderQuestion();
+        };
+        container.appendChild(chip);
+    });
+}
+
+function applyFilter() {
+    state.viewQuestions = state.chapter === 'all'
+        ? state.allQuestions.slice()
+        : state.allQuestions.filter(q => q.chapter === state.chapter);
+    state.index = 0;
+    renderQuestion();
+    updateStats();
+}
+
+function renderQuestionCardHtml(q, idx, total, record, mode, ctx) {
+    const typeTag = { single: '单选', multi: '多选', judge: '判断', fill: '填空' }[q.type] || '';
+    const inWrong = Boolean(state.wrongBook[q.id]);
+    const isStudy = mode === 'study';
+    const showAnswer = isStudy || record.correct !== null;
+    const selectFn = ctx === 'wb' ? 'wbSelectOption' : 'onSelectOption';
+    const submitFn = ctx === 'wb' ? 'wbSubmitAnswer' : 'submitAnswer';
+    const inputId = ctx === 'wb' ? 'wbFillInput' : 'fillInput';
+
+    let html = '';
+    html += `<div class="q-header">`;
+    html += `<div class="q-meta-left">`;
+    html += `<div class="q-type ${q.type}">${typeTag}</div>`;
+    html += `<div class="q-num">第 ${idx + 1} / ${total} 题 · ${escapeHtml(q.chapter)}</div>`;
+    html += `</div>`;
+    html += `<div class="q-meta-right">`;
+    if (ctx === 'wb') {
+        const wc = state.wrongBook[q.id] ? state.wrongBook[q.id].count : 1;
+        html += `<span class="wrong-count-tag">错 ${wc} 次</span>`;
+        html += `<button class="mini-btn" onclick="wbRemoveCurrent()">移出错题本</button>`;
+    } else {
+        html += `<button class="mini-btn ${inWrong ? 'in-wrong' : ''}" onclick="toggleManualWrong('${q.id}')">${inWrong ? '★ 已在错题本' : '☆ 加入错题本'}</button>`;
+    }
+    html += `</div>`;
+    html += `</div>`;
+    html += `<div class="q-text">${escapeHtml(q.question)}</div>`;
+
+    if (q.type === 'fill') {
+        const val = typeof record.userAns === 'string' ? record.userAns : '';
+        html += `<input id="${inputId}" class="fill-input" type="text" placeholder="请输入答案（回车提交）" value="${escapeHtml(val)}" ${isStudy ? 'disabled' : ''} onkeydown="if(event.key==='Enter'){${submitFn}();}" />`;
+    } else if (q.type === 'judge') {
+        const opts = ['正确', '错误'];
+        html += '<div class="options">';
+        opts.forEach(opt => {
+            const selected = record.userAns === opt;
+            let cls = 'option' + (selected ? ' selected' : '');
+            if (showAnswer) {
+                if (opt === q.answers[0]) cls += ' correct';
+                else if (selected) cls += ' wrong';
+            }
+            html += `<div class="${cls}" onclick="${selectFn}('${opt}')">`;
+            html += `<div>${opt}</div></div>`;
+        });
+        html += '</div>';
+    } else {
+        html += '<div class="options">';
+        q.options.forEach(opt => {
+            const selected = Array.isArray(record.userAns) && record.userAns.includes(opt.label);
+            let cls = 'option' + (selected ? ' selected' : '');
+            if (showAnswer) {
+                if (q.answers.includes(opt.label)) cls += ' correct';
+                else if (selected) cls += ' wrong';
+            }
+            html += `<div class="${cls}" onclick="${selectFn}('${opt.label}')">`;
+            html += `<div class="opt-label">${escapeHtml(opt.label)}.</div><div>${escapeHtml(opt.text)}</div>`;
+            html += `</div>`;
+        });
+        html += '</div>';
+    }
+
+    if (showAnswer) {
+        const ok = isStudy ? true : record.correct === true;
+        html += `<div class="answer-box ${ok ? 'correct' : 'wrong'}">`;
+        if (!isStudy) {
+            html += `<div><strong>${ok ? '✓ 回答正确' : '✗ 回答错误（已自动加入错题本）'}</strong></div>`;
+        }
+        html += `<div>正确答案：<strong>${escapeHtml(formatCorrectAnswer(q))}</strong></div>`;
+        html += `</div>`;
+    }
+
+    if (!isStudy) {
+        html += `<div class="nav" style="margin-top:12px;">`;
+        html += `<button class="btn" onclick="${submitFn}()">提交答案</button>`;
+        html += `</div>`;
+    }
+    return html;
+}
+
+function renderQuestion() {
+    const card = document.getElementById('questionCard');
+    if (state.viewQuestions.length === 0) {
+        card.innerHTML = '<div class="empty-box">当前章节暂无题目</div>';
+        updateProgress();
+        return;
+    }
+    const q = state.viewQuestions[state.index];
+    const record = state.answers[q.id] || { userAns: null, correct: null };
+    card.innerHTML = renderQuestionCardHtml(q, state.index, state.viewQuestions.length, record, state.mode, 'quiz');
+    updateProgress();
+}
+
+function onSelectOption(val) {
+    if (state.mode === 'study') return;
+    const q = state.viewQuestions[state.index];
+    if (!q) return;
+    if (!state.answers[q.id]) state.answers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
+    const rec = state.answers[q.id];
+
+    if (q.type === 'single') {
+        rec.userAns = [val];
+    } else if (q.type === 'multi') {
+        if (!Array.isArray(rec.userAns)) rec.userAns = [];
+        if (rec.userAns.includes(val)) rec.userAns = rec.userAns.filter(v => v !== val);
+        else rec.userAns.push(val);
+        rec.userAns.sort();
+    } else if (q.type === 'judge') {
+        rec.userAns = val;
+    }
+    rec.correct = null;
+    renderQuestion();
+}
+
+function evaluateAnswer(q, rec, inputElId) {
+    if (q.type === 'fill') {
+        const input = document.getElementById(inputElId);
+        rec.userAns = input ? input.value.trim() : '';
+        if (!rec.userAns) { alert('请输入答案'); return false; }
+        const userNorm = normalize(rec.userAns);
+        const fullAnsNorm = normalize(q.answers.join(''));
+        rec.correct = q.answers.some(ans => normalize(ans) === userNorm) || userNorm === fullAnsNorm;
+    } else if (q.type === 'judge') {
+        if (!rec.userAns) { alert('请选择 正确/错误'); return false; }
+        rec.correct = rec.userAns === q.answers[0];
+    } else {
+        const user = Array.isArray(rec.userAns) ? rec.userAns.slice().sort().join('') : '';
+        if (!user) { alert('请先选择答案'); return false; }
+        const correct = q.answers.slice().sort().join('');
+        rec.correct = user === correct;
+    }
+    return true;
+}
+
+function submitAnswer() {
+    if (state.mode === 'study') return;
+    const q = state.viewQuestions[state.index];
+    if (!q) return;
+    if (!state.answers[q.id]) state.answers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
+    const rec = state.answers[q.id];
+
+    if (!evaluateAnswer(q, rec, 'fillInput')) return;
+
+    state.answers[q.id] = rec;
+    if (rec.correct === false) {
+        addWrongQuestion(q.id, formatUserAnswer(q, rec.userAns));
+    }
+    updateStats();
+    renderQuestion();
+}
+
+function updateStats() {
+    const viewIds = new Set(state.viewQuestions.map(q => q.id));
+    const total = state.viewQuestions.length;
+    const doneKeys = Object.keys(state.answers).filter(id => viewIds.has(id) && state.answers[id].correct !== null);
+    const correct = doneKeys.filter(id => state.answers[id].correct === true).length;
+    const acc = doneKeys.length ? Math.round(correct / doneKeys.length * 100) : 0;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statDone').textContent = doneKeys.length;
+    document.getElementById('statCorrect').textContent = correct;
+    document.getElementById('statAcc').textContent = acc + '%';
+}
+
+function updateProgress() {
+    const bar = document.getElementById('progressBar');
+    if (!state.viewQuestions.length) { bar.style.width = '0%'; return; }
+    const pct = ((state.index + 1) / state.viewQuestions.length) * 100;
+    bar.style.width = pct + '%';
+}
+
+function prev() { if (state.index > 0) { state.index--; renderQuestion(); } }
+function next() { if (state.index < state.viewQuestions.length - 1) { state.index++; renderQuestion(); } }
+function randomOne() {
+    if (state.viewQuestions.length > 1) {
+        let nextIdx = state.index;
+        while (nextIdx === state.index) {
+            nextIdx = Math.floor(Math.random() * state.viewQuestions.length);
+        }
+        state.index = nextIdx;
+        renderQuestion();
+    }
+}
+function clearAnswers() {
+    state.answers = {};
+    updateStats();
+    renderQuestion();
+}
+
+/* ==================== 页面切换 & 错题本逻辑 ==================== */
+
+function switchPage(page) {
+    state.page = page;
+    const isQuiz = page === 'quiz';
+    document.getElementById('tabQuiz').classList.toggle('active', isQuiz);
+    document.getElementById('tabWrongBook').classList.toggle('active', !isQuiz);
+    document.getElementById('quizHeaderExtras').style.display = isQuiz ? 'flex' : 'none';
+    document.getElementById('quizPage').style.display = isQuiz ? 'flex' : 'none';
+    document.getElementById('wrongBookPage').style.display = isQuiz ? 'none' : 'flex';
+
+    if (isQuiz) {
+        renderQuestion();
+    } else {
+        state.wbPracticing = false;
+        renderWrongBook();
+    }
+}
+
+function getWrongQuestionsAll() {
+    return Object.keys(state.wrongBook)
+        .filter(id => state.questionMap[id])
+        .sort((a, b) => (state.wrongBook[b].updatedAt || 0) - (state.wrongBook[a].updatedAt || 0))
+        .map(id => state.questionMap[id]);
+}
+
+function buildWrongBookChapterSelect(allWrong) {
+    const sel = document.getElementById('wbChapterSelect');
+    const counts = {};
+    allWrong.forEach(q => {
+        counts[q.chapter] = (counts[q.chapter] || 0) + 1;
+    });
+    const opts = [`<option value="all">全部错题（${allWrong.length} 题）</option>`];
+    state.chapters.forEach(ch => {
+        if (counts[ch]) {
+            opts.push(`<option value="${escapeHtml(ch)}">${escapeHtml(ch)}（${counts[ch]} 题）</option>`);
+        }
+    });
+    sel.innerHTML = opts.join('');
+    if (state.wbChapter !== 'all' && !counts[state.wbChapter]) {
+        state.wbChapter = 'all';
+    }
+    sel.value = state.wbChapter;
+    sel.onchange = () => {
+        state.wbChapter = sel.value;
+        state.wbIndex = 0;
+        renderWrongBook();
+    };
+}
+
+function renderWrongBook() {
+    const allWrong = getWrongQuestionsAll();
+    buildWrongBookChapterSelect(allWrong);
+
+    const filtered = state.wbChapter === 'all'
+        ? allWrong
+        : allWrong.filter(q => q.chapter === state.wbChapter);
+    state.wbViewQuestions = filtered;
+
+    const toggleBtn = document.getElementById('wbPracticeToggleBtn');
+    const clearBtn = document.getElementById('wbClearAllBtn');
+    const autoRemoveWrap = document.getElementById('wbAutoRemoveWrap');
+    const practiceArea = document.getElementById('wbPracticeArea');
+    const listArea = document.getElementById('wbListArea');
+
+    if (filtered.length === 0) {
+        state.wbPracticing = false;
+        toggleBtn.disabled = true;
+        toggleBtn.textContent = '开始重刷错题';
+        clearBtn.disabled = allWrong.length === 0;
+        autoRemoveWrap.style.display = 'none';
+        practiceArea.style.display = 'none';
+        listArea.style.display = 'flex';
+        listArea.innerHTML = `
+            <div class="card empty-box">
+                <h3>错题本目前是空的</h3>
+                <p>在「练习模式」中答错题目会自动收录到这里，也可以手动点击题目右上角的「加入错题本」。</p>
+                <div style="max-width:200px; margin:16px auto 0;">
+                    <button class="btn" onclick="switchPage('quiz')">去刷题</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    toggleBtn.disabled = false;
+    clearBtn.disabled = false;
+
+    if (state.wbPracticing) {
+        toggleBtn.textContent = '返回错题列表';
+        autoRemoveWrap.style.display = 'inline-flex';
+        practiceArea.style.display = 'flex';
+        listArea.style.display = 'none';
+        if (state.wbIndex >= filtered.length) state.wbIndex = filtered.length - 1;
+        if (state.wbIndex < 0) state.wbIndex = 0;
+        renderWrongBookPracticeCard();
+    } else {
+        toggleBtn.textContent = `开始重刷错题（${filtered.length}）`;
+        autoRemoveWrap.style.display = 'none';
+        practiceArea.style.display = 'none';
+        listArea.style.display = 'flex';
+        renderWrongBookList(filtered);
+    }
+}
+
+function renderWrongBookList(list) {
+    const listArea = document.getElementById('wbListArea');
+    const typeMap = { single: '单选', multi: '多选', judge: '判断', fill: '填空' };
+    listArea.innerHTML = list.map((q, idx) => {
+        const info = state.wrongBook[q.id] || { count: 1, lastWrongAns: null };
+        const lastWrong = info.lastWrongAns || '';
+        let optHtml = '';
+        if (q.type === 'single' || q.type === 'multi') {
+            optHtml = q.options.map(o => {
+                const isRight = q.answers.includes(o.label);
+                const isWrongChoice = !isRight && lastWrong.includes(o.label);
+                let cls = 'wb-opt';
+                if (isRight) cls += ' correct';
+                else if (isWrongChoice) cls += ' last-wrong';
+                return `<div class="${cls}"><strong>${escapeHtml(o.label)}.</strong><span>${escapeHtml(o.text)}</span></div>`;
+            }).join('');
+        }
+        return `
+            <div class="wb-item">
+                <div class="q-header">
+                    <div class="q-meta-left">
+                        <div class="q-type ${q.type}">${typeMap[q.type] || ''}</div>
+                        <div class="q-num">${escapeHtml(q.chapter)}</div>
+                        <span class="wrong-count-tag">错 ${info.count} 次</span>
+                    </div>
+                    <div class="q-meta-right">
+                        <button class="mini-btn primary" onclick="startPracticeFromWrongIndex(${idx})">重做此题</button>
+                        <button class="mini-btn" onclick="removeAndRefreshWrongBook('${q.id}')">移出</button>
+                    </div>
+                </div>
+                <div class="q-text" style="margin:10px 0 8px;">${escapeHtml(q.question)}</div>
+                ${optHtml}
+                <div class="wb-meta-ans">
+                    <span>正确答案：<span class="ans-ok">${escapeHtml(formatCorrectAnswer(q))}</span></span>
+                    ${lastWrong ? `<span>上次误选：<span class="ans-err">${escapeHtml(lastWrong)}</span></span>` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function toggleWrongBookPractice() {
+    if (!state.wbViewQuestions.length) return;
+    state.wbPracticing = !state.wbPracticing;
+    if (state.wbPracticing) {
+        state.wbIndex = 0;
+        state.wbAnswers = {};
+    }
+    renderWrongBook();
+}
+
+function startPracticeFromWrongIndex(idx) {
+    state.wbPracticing = true;
+    state.wbIndex = idx;
+    state.wbAnswers = {};
+    renderWrongBook();
+}
+
+function removeAndRefreshWrongBook(qId) {
+    removeWrongQuestion(qId);
+    delete state.wbAnswers[qId];
+    renderWrongBook();
+}
+
+function clearAllWrongBook() {
+    const count = Object.keys(state.wrongBook).length;
+    if (!count) return;
+    if (!confirm(`确定清空全部 ${count} 道错题吗？`)) return;
+    state.wrongBook = {};
+    state.wbAnswers = {};
+    state.wbPracticing = false;
+    saveWrongBookToStorage();
+    renderWrongBook();
+}
+
+function renderWrongBookPracticeCard() {
+    const card = document.getElementById('wbQuestionCard');
+    if (!state.wbViewQuestions.length) {
+        renderWrongBook();
+        return;
+    }
+    const q = state.wbViewQuestions[state.wbIndex];
+    const record = state.wbAnswers[q.id] || { userAns: null, correct: null };
+    card.innerHTML = renderQuestionCardHtml(q, state.wbIndex, state.wbViewQuestions.length, record, 'practice', 'wb');
+}
+
+function wbSelectOption(val) {
+    const q = state.wbViewQuestions[state.wbIndex];
+    if (!q) return;
+    if (!state.wbAnswers[q.id]) state.wbAnswers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
+    const rec = state.wbAnswers[q.id];
+
+    if (q.type === 'single') {
+        rec.userAns = [val];
+    } else if (q.type === 'multi') {
+        if (!Array.isArray(rec.userAns)) rec.userAns = [];
+        if (rec.userAns.includes(val)) rec.userAns = rec.userAns.filter(v => v !== val);
+        else rec.userAns.push(val);
+        rec.userAns.sort();
+    } else if (q.type === 'judge') {
+        rec.userAns = val;
+    }
+    rec.correct = null;
+    renderWrongBookPracticeCard();
+}
+
+function wbSubmitAnswer() {
+    const q = state.wbViewQuestions[state.wbIndex];
+    if (!q) return;
+    if (!state.wbAnswers[q.id]) state.wbAnswers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
+    const rec = state.wbAnswers[q.id];
+
+    if (!evaluateAnswer(q, rec, 'wbFillInput')) return;
+
+    state.wbAnswers[q.id] = rec;
+    if (rec.correct === false) {
+        addWrongQuestion(q.id, formatUserAnswer(q, rec.userAns));
+        renderWrongBookPracticeCard();
+    } else {
+        const autoRemove = document.getElementById('wbAutoRemoveCheck');
+        if (autoRemove && autoRemove.checked) {
+            removeWrongQuestion(q.id);
+            delete state.wbAnswers[q.id];
+            renderWrongBook();
+        } else {
+            renderWrongBookPracticeCard();
+        }
+    }
+}
+
+function wbRemoveCurrent() {
+    const q = state.wbViewQuestions[state.wbIndex];
+    if (!q) return;
+    removeWrongQuestion(q.id);
+    delete state.wbAnswers[q.id];
+    renderWrongBook();
+}
+
+function wbPrev() { if (state.wbIndex > 0) { state.wbIndex--; renderWrongBookPracticeCard(); } }
+function wbNext() { if (state.wbIndex < state.wbViewQuestions.length - 1) { state.wbIndex++; renderWrongBookPracticeCard(); } }
+function wbRandom() {
+    if (state.wbViewQuestions.length > 1) {
+        let nextIdx = state.wbIndex;
+        while (nextIdx === state.wbIndex) {
+            nextIdx = Math.floor(Math.random() * state.wbViewQuestions.length);
+        }
+        state.wbIndex = nextIdx;
+        renderWrongBookPracticeCard();
+    }
+}
+
+document.getElementById('prevBtn').onclick = prev;
+document.getElementById('nextBtn').onclick = next;
+document.getElementById('randomBtn').onclick = randomOne;
+document.getElementById('clearBtn').onclick = clearAnswers;
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadWrongBookFromStorage();
+    loadQuestions();
+});
+</script>
+</body>
+</html>
